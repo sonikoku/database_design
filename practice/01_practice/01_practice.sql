@@ -1,4 +1,4 @@
-SET search_path TO practice_67;
+SET search_path TO 01_practice;
 
 CREATE TABLE raw_orders (
     order_id integer PRIMARY KEY,

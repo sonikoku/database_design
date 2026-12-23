@@ -1,7 +1,7 @@
 -- PostgreSQL, отдельная учебная БД. Выполнить один раз в чистой базе.
-CREATE SCHEMA exam17;
+CREATE SCHEMA 03_practice_exam;
 
-SET search_path TO exam17, pg_catalog;
+SET search_path TO 03_practice_exam, pg_catalog;
 
 CREATE TABLE students (
     student_id integer PRIMARY KEY,
@@ -152,17 +152,17 @@ SELECT enrollment_id, fee FROM enrollments WHERE enrollment_id = 101;
 --9
 
 BEGIN;
-CREATE ROLE exam17_reader NOLOGIN;
-GRANT USAGE ON SCHEMA exam17 TO exam17_reader;
-GRANT SELECT ON TABLE exam17.courses TO exam17_reader;
+CREATE ROLE 03_practice_exam_reader NOLOGIN;
+GRANT USAGE ON SCHEMA 03_practice_exam TO 03_practice_exam_reader;
+GRANT SELECT ON TABLE 03_practice_exam.courses TO 03_practice_exam_reader;
 
 SELECT 
-    has_schema_privilege('exam17_reader', 'exam17', 'USAGE') AS schema_usage,
-    has_table_privilege('exam17_reader', 'exam17.courses', 'SELECT') AS table_select,
-    has_table_privilege('exam17_reader', 'exam17.courses', 'UPDATE') AS table_update;
+    has_schema_privilege('03_practice_exam_reader', '03_practice_exam', 'USAGE') AS schema_usage,
+    has_table_privilege('03_practice_exam_reader', '03_practice_exam.courses', 'SELECT') AS table_select,
+    has_table_privilege('03_practice_exam_reader', '03_practice_exam.courses', 'UPDATE') AS table_update;
 
-REVOKE SELECT ON TABLE exam17.courses FROM exam17_reader;
-SELECT has_table_privilege('exam17_reader', 'exam17.courses', 'SELECT') AS table_select_after_revoke;
+REVOKE SELECT ON TABLE 03_practice_exam.courses FROM 03_practice_exam_reader;
+SELECT has_table_privilege('03_practice_exam_reader', '03_practice_exam.courses', 'SELECT') AS table_select_after_revoke;
 ROLLBACK;
 
 --7
